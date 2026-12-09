@@ -79,7 +79,7 @@
       ]
     },
     "general": {
-      "model": "openai/fast-agent",
+      "model": "claude-agent/opus",
       "permissions": [
         { "action": "grafana_*", "resource": "*", "effect": "deny" },
         { "action": "lunchmoney_*", "resource": "*", "effect": "deny" },
@@ -109,7 +109,7 @@
       ]
     },
     "explore": {
-      "model": "openai/fast-agent",
+      "model": "claude-agent/opus",
       "permissions": [
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "*", "effect": "deny" },
