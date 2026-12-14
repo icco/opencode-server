@@ -94,6 +94,7 @@
         { "action": "iam_*", "resource": "*", "effect": "deny" },
         { "action": "cloudmonitoring_*", "resource": "*", "effect": "deny" },
         { "action": "maps_*", "resource": "*", "effect": "deny" },
+        { "action": "meet_*", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "*", "effect": "allow" },
         { "action": "execute", "resource": "*", "effect": "allow" },
@@ -126,6 +127,7 @@
         { "action": "iam_*", "resource": "*", "effect": "deny" },
         { "action": "cloudmonitoring_*", "resource": "*", "effect": "deny" },
         { "action": "maps_*", "resource": "*", "effect": "deny" },
+        { "action": "meet_*", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "*", "effect": "allow" },
         { "action": "execute", "resource": "*", "effect": "allow" },
@@ -159,6 +161,10 @@
       "foods": {
         "type": "remote",
         "url": "https://foods.timeclimbers.com/mcp"
+      },
+      "meet": {
+        "type": "remote",
+        "url": "https://meet.natwelch.com/mcp"
       },
       "robinhood": {
         "type": "remote",

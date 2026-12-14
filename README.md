@@ -81,6 +81,7 @@ Set the variables below before creating the container. For remote servers, open 
 | [Grafana](https://github.com/grafana/mcp-grafana) | `GRAFANA_URL` and `GRAFANA_SERVICE_ACCOUNT_TOKEN`; bundled tools are read-only. |
 | [Karakeep](https://docs.karakeep.app/integrations/mcp) | `KARAKEEP_API_KEY` and `KARAKEEP_API_ADDR` (defaults to `https://hoard.natwelch.com`); includes write tools. |
 | [Lunch Money](https://github.com/akutishevsky/lunchmoney-mcp) | `LUNCHMONEY_API_TOKEN` from [developer settings](https://my.lunchmoney.app/developers); required to start its MCP server. |
+| [Meet](https://github.com/Calnode/calnode#ai-native) | Remote Calnode scheduler at `https://meet.natwelch.com/mcp`; sign in with the Calnode owner account. Includes booking write tools. |
 | [Notion](https://developers.notion.com/guides/mcp/overview) | Remote server at `https://mcp.notion.com/mcp`. |
 | [Robinhood](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) | Remote trading server at `https://agent.robinhood.com/mcp/trading`; complete account onboarding during sign-in. |
 
@@ -94,7 +95,7 @@ Grafana and Karakeep can connect before their credentials are validated; check a
 
 ## Agents and configuration
 
-- **Build** is the default agent and can use all configured tools except Google Cloud write tools. **General** can implement and test; **Explore** is read-only. Both subagents may use Context7 and Google Developer Knowledge but deny Gmail, Google Cloud, Google Maps, Grafana, Lunch Money, Karakeep, Notion, Robinhood, and further delegation. Build and General ask before `rm` commands whose text contains `.config`, `.local`, `HOME`, `~`, or `/data/.`, or ends in `/data`. Tool permissions do not sandbox shell access.
+- **Build** is the default agent and can use all configured tools except Google Cloud write tools. **General** can implement and test; **Explore** is read-only. Both subagents may use Context7 and Google Developer Knowledge but deny Gmail, Google Cloud, Google Maps, Grafana, Lunch Money, Karakeep, Meet, Notion, Robinhood, and further delegation. Build and General ask before `rm` commands whose text contains `.config`, `.local`, `HOME`, `~`, or `/data/.`, or ends in `/data`. Tool permissions do not sandbox shell access.
 - [Superpowers](https://github.com/obra/superpowers) supplies planning, debugging, testing, and review skills. The image also ships [`commit-push-pr`, `go-repo`, and `observability-graph`](skills/), with the graph renderer's dependencies preinstalled. [`AGENTS.md`](AGENTS.md) requires repository edits in `/data/workspace/.worktrees/<repository>/<task>`.
 - [OpenChamber agent memory](https://docs.openchamber.dev/notes-todos-plans/#memory) keeps what agents learn across sessions, shown on the Memory tab of Project knowledge. The first start turns on Agent memory tool in Settings, General, OpenChamber Tools, and later starts keep your choice. [`AGENTS.md`](AGENTS.md) also sends durable facts about you to [Notion Memory](https://developers.notion.com/guides/mcp/overview) through the Notion MCP.
 - [OpenCode Quota](https://github.com/slkiser/opencode-quota) provides `/quota` and `/quota_status`.
