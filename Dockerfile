@@ -1,21 +1,21 @@
-FROM golang:1.27.4-trixie AS golang
+FROM golang:1.27.5-trixie AS golang
 
 FROM golang AS yq
-ARG YQ_VERSION=v4.54.3
+ARG YQ_VERSION=v4.55.1
 RUN CGO_ENABLED=0 GOBIN=/out go install "github.com/mikefarah/yq/v4@${YQ_VERSION}"
 
 FROM golang AS gotools
 ARG TASK_VERSION=v3.55.0
-ARG GOLANGCI_LINT_VERSION=v2.15.0
+ARG GOLANGCI_LINT_VERSION=v2.16.0
 RUN CGO_ENABLED=0 GOBIN=/out go install "github.com/go-task/task/v3/cmd/task@${TASK_VERSION}" \
     && CGO_ENABLED=0 GOBIN=/out go install "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@${GOLANGCI_LINT_VERSION}"
 
-FROM node:26.14.0-trixie-slim AS tools
+FROM node:26.15.1-trixie-slim AS tools
 
 COPY --from=golang /usr/local/go /usr/local/go
 COPY --from=yq /out/yq /usr/local/bin/yq
 COPY --from=gotools /out/task /out/golangci-lint /usr/local/bin/
-COPY --from=grafana/mcp-grafana:2.5.0@sha256:fcdba8b0cbab05b26699f4d22747d44616da3e5258fb4d8a47342d73fdd95ebd /app/mcp-grafana /usr/local/bin/mcp-grafana
+COPY --from=grafana/mcp-grafana:2.10.0@sha256:9386f8f1779b6bdbe25e50b54754348bbea39f1e37894f4e1601c18e2cef983d /app/mcp-grafana /usr/local/bin/mcp-grafana
 
 ARG APT_DATE
 # Chromium cannot create its user-namespace sandbox once the container drops all capabilities.
@@ -44,11 +44,11 @@ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
     PUPPETEER_SKIP_DOWNLOAD=1
 
-ARG OPENCODE_VERSION=2.4.5
-ARG OPENCHAMBER_VERSION=2.9.0
-ARG TYPESCRIPT_VERSION=7.0.2
-ARG PNPM_VERSION=12.26.0
-ARG CLAUDE_CODE_VERSION=2.1.337
+ARG OPENCODE_VERSION=2.5.1
+ARG OPENCHAMBER_VERSION=2.10.2
+ARG TYPESCRIPT_VERSION=7.1.2
+ARG PNPM_VERSION=12.30.1
+ARG CLAUDE_CODE_VERSION=2.1.352
 ARG TARGETARCH
 ENV PNPM_HOME=/opt/pnpm
 ENV PATH=${PNPM_HOME}/bin:${PATH}
