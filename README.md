@@ -29,6 +29,8 @@ All state lives in the `/data` volume, and startup exits if `/data` is not a vol
 
 Back up the whole volume. To restore, stop the container, replace the volume contents, and start them again. The servers keep files open or cached in memory, so deleting one from a running volume takes effect at the next restart.
 
+Back up the volume before updating. OpenCode's [database migrations only go forward](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), so returning to an older image means restoring that backup.
+
 To update the image or apply changed environment variables:
 
 ```sh
