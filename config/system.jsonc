@@ -314,7 +314,7 @@
   "plugins": [
     "opencode-wakatime@1.4.0",
     "superpowers@git+https://github.com/obra/superpowers.git#522986dabe61efd8bee711a6ffe30df679cf6195",
-    "@slkiser/opencode-quota@6.4.1"
+    "@slkiser/opencode-quota@6.5.0"
   ],
   "policies": [
     {
