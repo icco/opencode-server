@@ -95,7 +95,7 @@ test("build tooling and schema versions stay aligned", async () => {
   for (const name of ["@opencode/plugin", "@opencode/schema"])
     assert.equal(pkg.devDependencies[name], version, `${name} must match the server`);
   assert.ok(!pkg.devDependencies["@oeronteros-1/opencode-orchestra"]);
-  assert.equal(dockerfile.match(/^ARG PNPM_VERSION=(.+)$/m)[1], pkg.packageManager.split("@")[1]);
+  assert.equal(dockerfile.match(/^ARG PNPM_VERSION=(.+)$/m)[1], pkg.packageManager.split(/[@+]/)[1]);
   await assert.rejects(stat(new URL("../opencode.jsonc", import.meta.url)));
   await assert.rejects(stat(new URL("../opencode.json", import.meta.url)));
 });
