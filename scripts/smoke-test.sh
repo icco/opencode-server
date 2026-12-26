@@ -4,7 +4,7 @@ set -euo pipefail
 image=${1:?Usage: smoke-test.sh IMAGE}
 name="opencode-test-$$"
 password=$(openssl rand -hex 24)
-expected_pnpm=$(node -p 'require("./package.json").packageManager.split("@")[1]')
+expected_pnpm=$(node -p 'require("./package.json").packageManager.split(/[@+]/)[1]')
 
 # Check script dependencies as the non-root runtime user, without starting the server.
 docker run --rm -e "EXPECTED_PNPM=$expected_pnpm" --entrypoint sh "$image" -ec '

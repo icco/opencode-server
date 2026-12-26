@@ -41,7 +41,7 @@ test("image-owned skills are discoverable", async () => {
 
 test("existing providers, MCP integrations and quota are preserved", () => {
   assert.deepEqual(Object.keys(config.mcp.servers).sort(), ["bigquery", "cloudbilling", "cloudmonitoring", "cloudstorage", "context7", "devknowledge", "foods", "gmail", "grafana", "iam", "karakeep", "lunchmoney", "maps", "mastodon", "meet", "notion", "pubsub", "robinhood"]);
-  assert.ok(config.plugins.includes("@slkiser/opencode-quota@6.5.0"));
+  assert.ok(config.plugins.includes("@slkiser/opencode-quota@6.7.1"));
   const allowed = config.policies.filter(p => p.action === "provider.use" && p.effect === "allow").map(p => p.resource);
   assert.deepEqual(allowed.sort(), ["anthropic", "claude-agent", "google", "openai", "recurse"]);
   assert.ok(!config.permissions?.some(rule => rule.action === "*" && rule.effect === "allow"));
@@ -95,7 +95,7 @@ test("build tooling and schema versions stay aligned", async () => {
   for (const name of ["@opencode/plugin", "@opencode/schema"])
     assert.equal(pkg.devDependencies[name], version, `${name} must match the server`);
   assert.ok(!pkg.devDependencies["@oeronteros-1/opencode-orchestra"]);
-  assert.equal(dockerfile.match(/^ARG PNPM_VERSION=(.+)$/m)[1], pkg.packageManager.split("@")[1]);
+  assert.equal(dockerfile.match(/^ARG PNPM_VERSION=(.+)$/m)[1], pkg.packageManager.split(/[@+]/)[1]);
   await assert.rejects(stat(new URL("../opencode.jsonc", import.meta.url)));
   await assert.rejects(stat(new URL("../opencode.json", import.meta.url)));
 });
