@@ -164,7 +164,10 @@
       },
       "meet": {
         "type": "remote",
-        "url": "https://meet.natwelch.com/mcp"
+        "url": "https://meet.natwelch.com/mcp",
+        "oauth": {
+          "redirect_uri": "http://127.0.0.1:19876/callback"
+        }
       },
       "robinhood": {
         "type": "remote",
