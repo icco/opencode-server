@@ -40,7 +40,7 @@ test("image-owned skills are discoverable", async () => {
 });
 
 test("existing providers, MCP integrations and quota are preserved", () => {
-  assert.deepEqual(Object.keys(config.mcp.servers).sort(), ["bigquery", "cloudbilling", "cloudmonitoring", "cloudstorage", "context7", "devknowledge", "foods", "gmail", "grafana", "iam", "karakeep", "lunchmoney", "maps", "mastodon", "meet", "notion", "pubsub", "robinhood"]);
+  assert.deepEqual(Object.keys(config.mcp.servers).sort(), ["bigquery", "cloudbilling", "cloudmonitoring", "cloudstorage", "context7", "devknowledge", "foods", "glanced", "gmail", "grafana", "iam", "karakeep", "lunchmoney", "maps", "mastodon", "meet", "notion", "pubsub", "robinhood"]);
   assert.ok(config.plugins.includes("@slkiser/opencode-quota@6.7.1"));
   const allowed = config.policies.filter(p => p.action === "provider.use" && p.effect === "allow").map(p => p.resource);
   assert.deepEqual(allowed.sort(), ["anthropic", "claude-agent", "google", "openai", "recurse"]);
@@ -54,6 +54,7 @@ test("existing providers, MCP integrations and quota are preserved", () => {
   for (const action of ["bigquery_execute_sql_readonly", "bigquery_list_dataset_ids", "pubsub_list_topics", "iam_get_role", "cloudbilling_list_services"])
     assert.equal(last(action), "allow", `build allows ${action}`);
   assert.match(config.mcp.servers.cloudstorage.oauth.scope, /devstorage\.read_only$/);
+  assert.equal(config.mcp.servers.glanced.oauth.redirect_uri, "http://127.0.0.1:19876/callback");
   assert.equal(config.mcp.servers.meet.oauth.redirect_uri, "http://127.0.0.1:19876/callback");
 });
 

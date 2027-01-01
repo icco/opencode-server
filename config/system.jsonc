@@ -94,6 +94,7 @@
         { "action": "iam_*", "resource": "*", "effect": "deny" },
         { "action": "cloudmonitoring_*", "resource": "*", "effect": "deny" },
         { "action": "maps_*", "resource": "*", "effect": "deny" },
+        { "action": "glanced_*", "resource": "*", "effect": "deny" },
         { "action": "meet_*", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "*", "effect": "allow" },
@@ -127,6 +128,7 @@
         { "action": "iam_*", "resource": "*", "effect": "deny" },
         { "action": "cloudmonitoring_*", "resource": "*", "effect": "deny" },
         { "action": "maps_*", "resource": "*", "effect": "deny" },
+        { "action": "glanced_*", "resource": "*", "effect": "deny" },
         { "action": "meet_*", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "*", "effect": "allow" },
@@ -161,6 +163,13 @@
       "foods": {
         "type": "remote",
         "url": "https://foods.timeclimbers.com/mcp"
+      },
+      "glanced": {
+        "type": "remote",
+        "url": "https://glanced.timeclimbers.com/mcp",
+        "oauth": {
+          "redirect_uri": "http://127.0.0.1:19876/callback"
+        }
       },
       "meet": {
         "type": "remote",
